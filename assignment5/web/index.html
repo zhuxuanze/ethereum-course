@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Draw · Ethereum Lab 5</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="kicker">ETHEREUM LAB 5</p>
+      <h1>Number Draw</h1>
+      <p>Pick a number from 1 to 10. After 100 entries, players who picked the winning number split the pot in test ETH.</p>
+      <p id="profile" class="network">Loading the deployment profile…</p>
+    </header>
+    <section class="overview" aria-label="Round statistics">
+      <div><span>Round</span><strong id="round">—</strong></div>
+      <div><span>Entries</span><strong id="entries">—</strong></div>
+      <div><span>Round pot</span><strong id="pot">—</strong></div>
+      <div><span>Winning number</span><strong id="winner">—</strong></div>
+    </section>
+    <div class="panels">
+      <section class="panel">
+        <h2>Place an entry</h2>
+        <p>Each test player can enter once per round.</p>
+        <form id="bet">
+          <label for="player">Test player</label>
+          <select id="player" required></select>
+          <div class="fields">
+            <label>Number <input id="number" type="number" min="1" max="10" step="1" value="7" required></label>
+            <label>Stake in test ETH <input id="amount" type="text" inputmode="decimal" value="0.001" required></label>
+          </div>
+          <button id="place" type="submit" disabled>Place entry</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Run the round</h2>
+        <p>Fill the remaining slots with test players, reveal the winning number, then claim from a matched account.</p>
+        <div class="actions">
+          <button id="fill" type="button" disabled>Fill remaining slots</button>
+          <button id="settle" type="button" disabled>Reveal number</button>
+        </div>
+        <label for="winner-account">Winning player</label>
+        <div class="actions">
+          <select id="winner-account" aria-describedby="prize"></select>
+          <button id="claim" type="button" disabled>Claim prize</button>
+        </div>
+        <p id="prize"></p>
+        <button id="next" type="button" disabled>Start next round</button>
+      </section>
+    </div>
+    <p id="message" role="status">Connecting to the test ledger…</p>
+    <section class="ledger">
+      <h2>Ledger evidence</h2>
+      <dl>
+        <dt>Contract</dt><dd id="contract">—</dd>
+        <dt>Contract balance</dt><dd id="balance">—</dd>
+        <dt>Latest transaction</dt><dd id="tx">—</dd>
+      </dl>
+      <a href="/api/evidence" download="number-draw-evidence.json">Download round evidence</a>
+    </section>
+  </main>
+</body>
+</html>

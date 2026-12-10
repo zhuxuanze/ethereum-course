@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #22253b;
+  background: #f4f3ed;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1100px; padding: 38px 28px 54px; margin: auto; }
+.masthead { padding: 21px 0 18px; border-bottom: 2px solid #30284e; }
+.kicker { color: #594c74; font-size: .82rem; font-weight: 750; letter-spacing: .14em; }
+h1 { margin: 0 0 5px; font-size: clamp(2.7rem, 6vw, 4.6rem); line-height: 1.08; letter-spacing: -.055em; }
+h2 { margin: 0; line-height: 1.2; font-size: 1.27rem; }
+p { margin: 7px 0 13px; }
+.network { color: #4f4469; font-size: .9rem; font-weight: 650; }
+.overview { display: grid; grid-template-columns: repeat(4, 1fr); margin: 17px 0; background: #241c3f; color: #fff; border-radius: 10px; }
+.overview div { padding: 14px 18px; }
+.overview span { display: block; font-size: .86rem; color: #e8ddf2; }
+.overview strong { color: white; font-size: 1.45rem; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel, .ledger { padding: 19px; background: #fff; border: 1px solid #dcd6e4; border-radius: 10px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 9px 0 15px; }
+label { display: block; font-weight: 620; }
+button, select, input { font: inherit; border-radius: 6px; padding: 7px 10px; margin-top: 3px; }
+select, input { width: 100%; min-width: 0; border: 1px solid #b8b2c0; background: white; color: #22253b; }
+button { border: 1px solid #4c336d; background: #4c336d; color: #fff; font-weight: 650; cursor: pointer; }
+button:disabled { background: #ebe8ee; color: #625a6b; border-color: #d4cbdc; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #286b66; outline-offset: 2px; }
+.actions { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.actions select { width: auto; min-width: 132px; }
+#prize { min-height: 1.5em; color: #4e4562; }
+#message { padding: 10px 12px; margin: 14px 0; background: #e7efea; color: #1a493b; border-radius: 6px; overflow-wrap: anywhere; }
+#message[data-error] { background: #fff1ec; color: #833a2e; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 16px; margin: 12px 0; }
+dt { font-weight: 620; }
+dd { margin: 0; overflow-wrap: anywhere; }
+a { color: #4c336d; }
+@media (max-width: 660px) {
+  main { padding: 22px 15px; }
+  .overview { grid-template-columns: 1fr 1fr; }
+  .panels { grid-template-columns: 1fr; }
+  dl { grid-template-columns: 1fr; }
+}

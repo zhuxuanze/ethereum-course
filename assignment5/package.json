@@ -1,0 +1,16 @@
+{
+  "name": "ethereum-course-lab-5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test scripts/check.test.mjs"
+  },
+  "dependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "ethers": "6.17.0",
+    "solc": "0.8.30"
+  }
+}
