@@ -7,7 +7,7 @@ This is the cloud VM port of the number-matching application used in the earlier
 | `aws` | Amazon EC2 | 510001 | 8080 | 18545 |
 | `google` | Google Compute Engine | 510002 | 8081 | 18546 |
 
-The [Google Cloud Shell record](evidence/google-cloud-shell-evidence.json) documents a completed round on a temporary Google-hosted Compute Engine VM with a working browser preview. The [local rehearsal](evidence/local-rehearsal.json) covers both profiles. A separately provisioned Compute Engine instance requires an active billing account.
+The two cloud runs each recorded 100 bets, ten prize claims, and 113 independently checked receipts. The [AWS EC2 record](evidence/aws-ec2-evidence.json) is from a Sydney t3.micro instance. The [Google Cloud Shell record](evidence/google-cloud-shell-evidence.json) is from a temporary Google-hosted Compute Engine VM with a working authenticated browser preview. The [local rehearsal](evidence/local-rehearsal.json) remains available for reproduction.
 
 ## Run on a local machine
 
@@ -51,6 +51,8 @@ If the GCE instance is reachable through IAP, add `--tunnel-through-iap` before 
 For each VM, capture its provider and region or zone in the console, its running page, and its evidence export after a full round. Record the chain ID, genesis hash, contract address, deployment, bet, settlement and payout receipts. Keep provider access details out of shared artifacts. Anvil state is temporary, so export evidence while the instance is still running. Stop the process and release lab resources when finished under your cloud account's terms.
 
 On a fresh round, `node scripts/verify-live.mjs aws-ec2 aws-ec2-evidence.json` executes the full round on the already running EC2 instance and verifies its environment and receipts. Use `google-shell` as the first argument for a Google Cloud Shell session.
+
+The Sydney run used the official `node:22-bookworm` container on the Amazon Linux 2023 host. The pinned Linux x64 Anvil binary needs glibc 2.35, while that host provides 2.34. For the container run, install the locked dependencies inside Debian and set `ANVIL_BIN="$PWD/node_modules/@foundry-rs/anvil-linux-amd64/bin/anvil"` before launching `node scripts/serve.mjs aws`. The verified container used host networking so the loopback listeners and EC2 metadata service were reachable for testing, with no application ports published.
 
 Official VM tutorials are available for [Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html) and [Compute Engine](https://docs.cloud.google.com/compute/docs/instances/create-start-instance).
 
