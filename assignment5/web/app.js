@@ -10,13 +10,18 @@ function status(text, failed = false) {
 
 function showOptions(select, numbers, disabledNumbers, placeholder) {
   const selected = Number(select.value);
+  if (numbers.every(number => disabledNumbers.includes(number))) {
+    select.replaceChildren(new Option(placeholder, ''));
+    select.disabled = true;
+    return;
+  }
+  select.disabled = false;
   select.replaceChildren(...numbers.map(number => {
     const used = disabledNumbers.includes(number);
     const option = new Option(`Player ${number}${used ? ' · entered' : ''}`, String(number));
     option.disabled = used;
     return option;
   }));
-  if (!numbers.length) select.add(new Option(placeholder, ''));
   if (numbers.includes(selected) && !disabledNumbers.includes(selected)) select.value = String(selected);
 }
 
@@ -31,7 +36,7 @@ function render() {
   $('balance').textContent = `${state.balance} test ETH`;
   const receipt = state.lastTransaction;
   $('tx').textContent = `${receipt.hash} · block ${receipt.block}`;
-  showOptions($('player'), Array.from({ length: state.limit }, (_, index) => index + 1), state.usedPlayers);
+  showOptions($('player'), Array.from({ length: state.limit }, (_, index) => index + 1), state.usedPlayers, 'All players entered');
   const unclaimed = state.winningPlayers.filter(player => !state.claimedPlayers.includes(player));
   showOptions($('winner-account'), unclaimed, [], 'No unclaimed prize');
   $('prize').textContent = state.winner ? `${state.prize} test ETH each · ${state.claimedPlayers.length} of ${state.winningEntries} claimed` : '';
