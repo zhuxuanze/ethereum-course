@@ -7,7 +7,7 @@ This is the cloud VM port of the number-matching application used in the earlier
 | `aws` | Amazon EC2 | 510001 | 8080 | 18545 |
 | `google` | Google Compute Engine | 510002 | 8081 | 18546 |
 
-The included [run record](evidence/local-rehearsal.json) documents both profiles on a local computer. Cloud execution remains pending access to two cloud projects.
+The [Google Cloud Shell record](evidence/google-cloud-shell-evidence.json) documents a completed round on a temporary Google-hosted Compute Engine VM with a working browser preview. The [local rehearsal](evidence/local-rehearsal.json) covers both profiles. A separately provisioned Compute Engine instance requires an active billing account.
 
 ## Run on a local machine
 
@@ -49,6 +49,8 @@ gcloud compute ssh VM_NAME --project PROJECT_ID --zone ZONE -- -N -L 8081:127.0.
 If the GCE instance is reachable through IAP, add `--tunnel-through-iap` before `--`. Open the profile's local URL from above in your browser. The request now reaches the DApp and its chain on the VM through SSH.
 
 For each VM, capture its provider and region or zone in the console, its running page, and its evidence export after a full round. Record the chain ID, genesis hash, contract address, deployment, bet, settlement and payout receipts. Keep provider access details out of shared artifacts. Anvil state is temporary, so export evidence while the instance is still running. Stop the process and release lab resources when finished under your cloud account's terms.
+
+On a fresh round, `node scripts/verify-live.mjs aws-ec2 aws-ec2-evidence.json` executes the full round on the already running EC2 instance and verifies its environment and receipts. Use `google-shell` as the first argument for a Google Cloud Shell session.
 
 Official VM tutorials are available for [Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html) and [Compute Engine](https://docs.cloud.google.com/compute/docs/instances/create-start-instance).
 
