@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { Contract, ContractFactory, JsonRpcProvider, ZeroAddress, getAddress, getCreateAddress, isHexString, keccak256 } from 'ethers';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const artifact = JSON.parse(fs.readFileSync(path.join(root, 'artifacts/CommunityTreasury.json'), 'utf8'));
+let artifact = JSON.parse(fs.readFileSync(path.join(root, 'artifacts/CommunityTreasury.json'), 'utf8'));
 const rpc = process.env.RPC_URL || 'http://127.0.0.1:18545';
 const provider = new JsonRpcProvider(rpc, undefined, { cacheTimeout: -1 });
 
@@ -60,6 +60,8 @@ try {
   const expectedOwners = (process.env.OWNER_ADDRESSES || '').split(',').filter(Boolean).map(x => getAddress(x.trim()));
   if ((!local || expectedOwners.length) && expectedOwners.length !== 3) throw new VerificationError('Three expected owner addresses are required.');
   const code = await provider.getCode(address);
+  if (keccak256(code) === '0x6a5c0394b9160a7918a1427b7e1a2daeb79bf9b8dd95c62ce9f73f81b990b3d2')
+    artifact = JSON.parse(fs.readFileSync(path.join(root, 'artifacts/CommunityTreasuryV1.json'), 'utf8'));
   if (code.toLowerCase() !== artifact.deployedBytecode.toLowerCase()) throw new VerificationError('Deployed runtime bytecode differs from the compiled contract.');
   const contract = new Contract(address, artifact.abi, provider);
   const owners = await Promise.all([0, 1, 2].map(i => contract.owners(i)));

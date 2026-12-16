@@ -7,18 +7,20 @@
   <meta name="description" content="A shared ETH treasury for open source teams. Review requests, approve payments and inspect confirmed transactions.">
   <title>Common Treasury · Treasury overview</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2328205a'/%3E%3Cpath d='M11 17l13-7 13 7-13 7zM11 24l13 7 13-7M11 31l13 7 13-7' fill='none' stroke='%23c9bcff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=wallet-picker-1">
+  <link rel="stylesheet" href="./styles.css?v=community2">
   <script defer src="./vendor/ethers.umd.min.js"></script>
   <script defer src="./vendor/ganache.min.js"></script>
   <script defer src="./wallet-providers.js?v=1"></script>
-  <script defer src="./app.js?v=wallet-picker-1"></script>
+  <script defer src="./community-model.js?v=2"></script>
+  <script defer src="./community.js?v=2"></script>
+  <script defer src="./app.js?v=community2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to treasury</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#workspace" class="brand" aria-label="Common Treasury overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Common Treasury</a>
-      <nav aria-label="Workspace navigation"><a href="#workspace" aria-current="location">Overview</a><a href="#queue">Requests</a><a href="#activity">Activity</a></nav>
+      <nav aria-label="Workspace navigation"><a href="#workspace" aria-current="location">Overview</a><a href="#community">Inbox</a><a href="#queue">Requests</a><a href="#activity">Activity</a></nav>
       <span class="network-pill" id="network-badge"><span class="status-dot"></span>Not connected</span>
     </div>
   </header>
@@ -49,10 +51,10 @@
       </div>
       <form id="wallet-connect-form" class="connection-content" hidden>
         <div class="wallet-choice"><label for="wallet-provider">Browser wallet</label><select id="wallet-provider"></select></div>
-        <div class="connection-copy wallet-contract"><label for="contract-address">Existing treasury contract</label><div class="wallet-inputs"><input id="contract-address" name="contract" placeholder="0x… contract address" autocomplete="off" spellcheck="false" aria-label="Treasury contract address" required><button class="button primary" id="connect-wallet" type="submit">Connect wallet</button></div><p>Use the network where this treasury is deployed. <a href="./deploy-sepolia.html">Deploy a new Sepolia test treasury</a></p></div>
+        <div class="connection-copy wallet-contract"><label for="contract-address">Existing treasury contract</label><div class="wallet-inputs"><input id="contract-address" name="contract" placeholder="0x… contract address" autocomplete="off" spellcheck="false" aria-label="Treasury contract address" required><button class="button primary" id="connect-wallet" type="submit">Connect wallet</button></div><p><button class="text-link" id="use-class" type="button">Use class Sepolia address</button> · Check the wallet network before connecting. <a href="./deploy-sepolia.html">Deploy a new Sepolia test treasury</a></p></div>
       </form>
       <div id="session-controls" class="session-row" hidden>
-        <div id="role-switch-wrap"><label for="demo-role">Act as</label><select id="demo-role"><option value="0">Manager A</option><option value="1">Manager B</option><option value="2">Manager C</option><option value="3">Supporter</option></select></div>
+        <div id="role-switch-wrap"><label for="demo-role">Act as</label><select id="demo-role"><option value="0">Manager A</option><option value="1">Manager B</option><option value="2">Manager C</option><option value="3">Supporter</option><option value="5">Guest</option></select></div>
         <div class="account-detail"><span id="current-role">—</span><code id="current-account">—</code></div>
         <button id="refresh" class="button quiet small" type="button">Refresh records</button>
       </div>
@@ -61,11 +63,21 @@
     </section>
     <aside class="transaction-tracker" id="transaction-tracker" aria-live="polite" hidden></aside>
 
+    <section id="community" class="panel community">
+      <div class="panel-heading"><h2>Community inbox <span id="badge" class="tag neutral">Offline</span></h2>
+        <button type="button" class="text-link" id="mark-read" hidden>Mark all read</button></div>
+      <p class="muted" id="community-note" role="status">Connect to check your tasks. Try Supporter → Apply, then switch to Manager A to review.</p>
+      <fieldset id="community-tools"><div id="inbox"></div><div id="community-forms"></div></fieldset>
+      <details><summary>Who can join and approve?</summary>
+        <p>Anyone can view and contribute. Apply with a wallet. One manager can admit a member to request reimbursement. The community designates three founding managers before deployment. Their addresses are fixed in the contract. Joining does not grant signing rights.</p>
+        <p>Check the inbox when you return. Read marks stay on this device. No email, SMS or wallet alerts. Managers review requests off-chain. Two different managers must approve on-chain, then one executes. Revoking a vote only removes your vote. On V2 the proposer can permanently cancel until payment.</p>
+      </details>
+    </section>
     <div class="workspace-columns">
       <div class="ledger-column">
         <section class="panel requests-panel" id="queue" aria-labelledby="requests-heading">
           <div class="panel-heading"><h2 id="requests-heading">Payment requests</h2><a class="text-link" href="#new-payment">New request</a></div>
-          <div class="filter-buttons" role="group" aria-label="Filter requests"><button class="filter selected" data-filter="all" aria-pressed="true">All requests</button><button class="filter" data-filter="pending" aria-pressed="false">Pending</button><button class="filter" data-filter="executed" aria-pressed="false">Paid</button></div>
+          <div class="filter-buttons" role="group" aria-label="Filter requests"><button class="filter selected" data-filter="all" aria-pressed="true">All requests</button><button class="filter" data-filter="pending" aria-pressed="false">Pending</button><button class="filter" data-filter="executed" aria-pressed="false">Paid</button><button class="filter" data-filter="cancelled" aria-pressed="false">Cancelled</button></div>
           <div id="requests" class="request-list"><div class="empty-state"><h3>No payment requests yet</h3><p>Connect a treasury to view its requests.</p><a class="text-link" href="#connection">Choose a connection</a></div></div>
           <p id="request-limit-note" class="small-note" hidden></p>
         </section>
@@ -90,7 +102,7 @@
         </section>
         <section class="panel funding-panel" id="funding" aria-labelledby="funding-heading">
           <div class="panel-heading"><h2 id="funding-heading">Add funds</h2></div>
-          <p class="muted">Any account can contribute ETH to the treasury.</p>
+          <p class="muted">Any account can contribute ETH to the treasury. The sandbox uses demo funds. On Sepolia, obtain test ETH from a faucet or a teammate first and keep some for network fees. This app does not convert bank deposits or buy ETH.</p>
           <form id="deposit-form"><label for="deposit-amount">Contribution amount</label><div class="amount-field"><input id="deposit-amount" name="amount" inputmode="decimal" value="1" autocomplete="off" required disabled><span>ETH</span></div><button type="submit" class="button outline full" id="deposit-button" disabled>Deposit funds</button></form>
         </section>
       </div>

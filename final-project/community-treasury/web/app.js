@@ -11,7 +11,7 @@ const state = {
 };
 const names = ['Manager A', 'Manager B', 'Manager C'];
 const explorers = { '1': 'https://etherscan.io', '11155111': 'https://sepolia.etherscan.io' };
-const eventTitles = { Deposit: 'Funds deposited', SubmitTransaction: 'Payment requested', ConfirmTransaction: 'Approval added', RevokeConfirmation: 'Approval revoked', ExecuteTransaction: 'Payment executed' };
+const eventTitles = { CancelTransaction: 'Proposal cancelled', Deposit: 'Funds deposited', SubmitTransaction: 'Payment requested', ConfirmTransaction: 'Approval added', RevokeConfirmation: 'Approval revoked', ExecuteTransaction: 'Payment executed' };
 let networkNames = {};
 const eq = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 const short = (value) => value ? `${value.slice(0, 6)}…${value.slice(-4)}` : '—';
@@ -36,6 +36,7 @@ function announce(message, type = '') {
 }
 
 function setBusy(busy) {
+  $('community-tools').disabled = busy;
   state.busy = busy;
   document.body.classList.toggle('busy', busy);
   $('sandbox-mode').disabled = busy;
@@ -60,6 +61,8 @@ function errorMessage(error) {
   const name = parsed?.name || error?.revert?.name;
   const messages = {
     NotOwner: 'Only a designated manager can perform this action.',
+    AlreadyCancelled: 'This proposal has already been cancelled.',
+    NotProposer: 'Only the proposing manager may cancel.',
     AlreadyExecuted: 'This request has already been paid. It cannot execute again.',
     AlreadyConfirmed: 'This manager has already approved the request.',
     NotConfirmed: 'This manager has no approval to revoke.',
@@ -80,7 +83,7 @@ function errorMessage(error) {
 
 async function loadArtifact() {
   if (state.artifact) return state.artifact;
-  const response = await fetch('./artifacts/CommunityTreasury.json');
+  const response = await fetch('./artifacts/CommunityTreasury.json?v=2');
   if (!response.ok) throw new Error('The treasury contract file could not be loaded. Refresh the application and try again.');
   const artifact = await response.json();
   let bytecode = typeof artifact.bytecode === 'object' ? artifact.bytecode.object : artifact.bytecode;
@@ -109,6 +112,7 @@ function clearPaymentDrafts() {
 }
 
 function clearSession() {
+  communityReset(true);
   const interruption = interruptOperation();
   clearPaymentDrafts();
   state.epoch += 1;
@@ -184,6 +188,7 @@ async function launchSandbox() {
   try {
     const artifact = await loadArtifact();
     if (!artifact.bytecode || artifact.bytecode === '0x') throw new Error('The deployable treasury contract is unavailable.');
+    state.v2 = true;
     state.engine = Ganache.provider({ logging: { quiet: true }, chain: { chainId: 1337, hardfork: 'shanghai' }, wallet: { totalAccounts: 6, defaultBalance: 100 }, miner: { instamine: 'eager' } });
     state.provider = new ethers.BrowserProvider(state.engine, undefined, { cacheTimeout: -1 });
     state.accounts = await state.provider.send('eth_accounts', []);
@@ -255,7 +260,8 @@ async function connectWallet(event) {
     const address = ethers.getAddress(input);
     const runtimeCode = await provider.getCode(address);
     if (runtimeCode === '0x') throw new Error('No contract exists at this address on the selected network. Check the address and wallet network.');
-    if (!artifact.deployedBytecode || runtimeCode.toLowerCase() !== artifact.deployedBytecode.toLowerCase()) {
+    const v2 = artifact.deployedBytecode && runtimeCode.toLowerCase() === artifact.deployedBytecode.toLowerCase();
+    if (!v2 && ethers.keccak256(runtimeCode) !== CommunityModel.legacy) {
       throw new Error('This address does not contain the verified course treasury contract. Check the address and selected network before connecting.');
     }
     const contract = new ethers.Contract(address, artifact.abi, provider);
@@ -272,11 +278,12 @@ async function connectWallet(event) {
     if (epoch !== state.epoch) return;
     if (!eq(activeAccounts[0], account) || BigInt(activeChain) !== chainId) throw new Error('The wallet account or network changed while connecting. Reconnect to review the new selection.');
     networkNames = networks;
-    Object.assign(state, { provider, chainId, address, contract, owners, signer, account });
+    Object.assign(state, { provider, chainId, address, contract, owners, signer, account, v2 });
     state.walletHandlers = {
       accountsChanged: async (accounts) => {
         if (state.wallet !== wallet) return;
         if (accounts.length && eq(accounts[0], state.account)) return;
+        communityReset(false);
         clearPaymentDrafts();
         const interruption = interruptOperation();
         const epoch = ++state.epoch;
@@ -327,6 +334,7 @@ async function connectWallet(event) {
 }
 
 function updateConnection() {
+  communityReset(false);
   $('session-controls').hidden = false;
   $('role-switch-wrap').hidden = state.mode !== 'sandbox';
   const manager = ownerIndex();
@@ -371,15 +379,15 @@ async function refreshData() {
   const start = Math.max(0, count - 50);
   const requests = await Promise.all(Array.from({ length: count - start }, async (_, offset) => {
     const id = start + offset;
-    const tx = await state.contract.getTransaction(id);
+    const [tx, cancelled] = await Promise.all([state.contract.getTransaction(id), state.v2 ? state.contract.isCancelled(id) : false]);
     const approvals = await Promise.all(state.owners.map((owner) => state.contract.isConfirmed(id, owner)));
-    return { id, proposer: tx[0], to: tx[1], value: tx[2], hash: tx[3], executed: tx[4], confirmations: Number(tx[5]), approvals };
+    return { id, cancelled, proposer: tx[0], to: tx[1], value: tx[2], hash: tx[3], executed: tx[4], confirmations: Number(tx[5]), approvals };
   }));
   if (epoch !== state.epoch) return;
   state.balance = balance;
   state.requests = requests.reverse();
   state.totalCount = count;
-  state.pendingCount = requests.filter((request) => !request.executed).length;
+  state.pendingCount = requests.filter((request) => !request.executed && !request.cancelled).length;
   state.paidCount = requests.filter((request) => request.executed).length;
   $('balance').textContent = eth(balance);
   $('pending-count').textContent = String(state.pendingCount);
@@ -388,6 +396,7 @@ async function refreshData() {
   $('request-limit-note').textContent = `Showing the latest 50 of ${count} requests. The summary counts refer to these displayed requests.`;
   renderRequests();
   await refreshActivity(epoch);
+  if (epoch === state.epoch) await communitySync();
 }
 
 function actionButton(label, action, id, available, title) {
@@ -405,7 +414,7 @@ function actionButton(label, action, id, available, title) {
 function renderRequests() {
   const list = $('requests');
   const openHistory = list.querySelector('.payment-history[open]')?.closest('.request-card')?.dataset.requestId;
-  const shown = state.requests.filter((request) => state.filter === 'all' || (state.filter === 'executed' ? request.executed : !request.executed));
+  const shown = state.requests.filter((request) => state.filter === 'all' || (state.filter === 'executed' ? request.executed : state.filter === 'cancelled' ? request.cancelled : !request.executed && !request.cancelled));
   list.replaceChildren();
   if (!shown.length) {
     const empty = make('div', 'empty-state');
@@ -446,7 +455,9 @@ function renderRequests() {
     }
     approvals.append(make('span', 'approval-summary', request.confirmations > 2 ? '3 approvals · 2 required' : `${request.confirmations}/2 required`));
     const actions = make('div', 'request-actions');
-    if (request.executed) {
+    if (request.cancelled) {
+      actions.append(make('span', 'tag neutral', 'Cancelled · permanently closed'));
+    } else if (request.executed) {
       actions.append(make('span', 'tag paid', 'Paid · executed once'));
     } else {
       const index = ownerIndex();
@@ -454,6 +465,8 @@ function renderRequests() {
       const funded = state.balance >= request.value;
       actions.append(make('span', `tag ${ready ? 'ready' : 'pending'}`, ready ? (funded ? 'Ready to execute' : 'Approved · awaiting funds') : 'Awaiting approvals'));
       if (index >= 0) {
+        if (state.v2 && eq(request.proposer, state.account))
+          actions.append(actionButton('Cancel proposal', 'cancel', request.id, true, 'Permanently close this unpaid proposal'));
         const approved = request.approvals[index];
         actions.append(actionButton(approved ? 'Revoke approval' : 'Approve', approved ? 'revoke' : 'confirm', request.id, true));
         actions.append(actionButton('Execute payment', 'execute', request.id, ready && funded, !ready ? 'Two approvals are required' : !funded ? 'The treasury balance is insufficient' : 'Send the approved ETH payment'));
@@ -785,8 +798,9 @@ async function submitRequest(event) {
 }
 
 async function requestAction(action, id) {
-  const namesByAction = { confirm: 'Approval', revoke: 'Approval revocation', execute: 'Payment execution' };
-  const methods = { confirm: 'confirmTransaction', revoke: 'revokeConfirmation', execute: 'executeTransaction' };
+  if (action === 'cancel' && (!state.v2 || !window.confirm('Permanently cancel request #' + id + '? This cannot be undone. No funds will be paid.'))) return;
+  const namesByAction = { cancel: 'Proposal cancellation', confirm: 'Approval', revoke: 'Approval revocation', execute: 'Payment execution' };
+  const methods = { cancel: 'cancelTransaction', confirm: 'confirmTransaction', revoke: 'revokeConfirmation', execute: 'executeTransaction' };
   await transact(namesByAction[action], (session) => session.contract.connect(session.signer)[methods[action]](id, { chainId: session.chainId }));
 }
 

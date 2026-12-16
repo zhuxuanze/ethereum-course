@@ -4,6 +4,27 @@ A course project for **Introduction to Ethereum and Cloud Blockchain Solutions E
 
 The application runs the compiled Solidity contract on a real, temporary EVM inside the browser sandbox. Sandbox ETH has no monetary value. Wallet mode instead connects an existing deployment and verifies that its runtime bytecode exactly matches this project's compiled contract before enabling actions.
 
+## December classroom update
+
+The browser sandbox deploys **V2** on each launch. The existing Sepolia treasury at `0xad162de88c8919187A88cA8eC8D7384f09948297` remains **V1**. The dashboard checks the exact runtime of either version. V1 supports vote revocation only. V2 also lets the proposing manager permanently cancel an unpaid proposal. A new on-chain deployment requires three independently controlled signing addresses. Do not use an exchange deposit address as a signer.
+
+### Member demo
+
+1. Launch the sandbox and switch to **Supporter**. In **Community inbox** select **Apply to join**. Switch to **Manager A** and admit the applicant.
+2. As **Supporter**, request reimbursement for documentation. The destination is the member's own address. A member cannot vote or create a payment on the contract.
+3. As **Manager A**, take the review and select **Propose on chain**. Another reviewer can take over after release. A pending off-chain application can be withdrawn by its applicant. A reviewer can decline an open claim.
+4. Confirm as A and B. Check that the balance is unchanged until a manager selects **Execute payment**. Return as the member to inspect the paid claim. To demonstrate cancellation, propose a second expense and cancel it as its proposer. Inspect the **Cancelled** filter and activity.
+5. The inbox is pull-based. Open it on return or select **Refresh**. The class wallet view also refreshes while visible every 30 seconds. Read flags are local to this device and wallet. No external messages are sent.
+
+### Data boundaries
+
+- **Sandbox** uses a temporary roster for the current page. Reset starts a fresh chain and roster.
+- **Class Sepolia** uses a CloudBase function and the separate `g1_treasury_v2` collection. The three fixed contract owners are founding members. A manager admits an applicant, which grants reimbursement access only. Connecting a wallet alone grants no membership. The service pins the manager list from the specific immutable deployment. Other contract addresses show chain data only.
+- The service verifies a wallet signature over the class domain, chain, treasury, account, action, expiry and random nonce. A read signature works for up to 15 minutes. Each write includes a version and is committed by conditional update. Sign-out clears the in-memory session. Never enter confidential information. Use test ETH from a faucet or a teammate, including gas for transactions. The website does not exchange fiat.
+- The off-chain store holds application and review records. The browser reconciles them with the latest 50 proposals on refresh using the exact recipient, wei and hash of a unique claim label. The chain supplies the live approvals, cancellation and payment result. The database has no independently writable paid flag. Counts are computed from the displayed window. History and the inbox do not require background email or a continuously running chain indexer. Check earlier and unconfirmed transactions before resubmitting. A direct manager proposal is independent of the member workflow.
+- Service source is in `functions/treasury-community`. Keep its model identical to `web/community-model.js`. Run `npm test` to verify parity. Deployment uses an event function, Node 20, and HTTP path `/g1-treasury-community/v2`. Grant database access only to the function. Initialize a **new** collection once with an entry whose `_id` is `sepolia-community`, `version` is 0 and `payload` is the JSON string of `{"version":0,"members":{},"requests":[]}`. Never reset an active roster. Configure the origin, API URL, verified addresses and chain together when migrating.
+- `node scripts/community-qa.cjs` runs the browser member flow. `node scripts/legacy-read-qa.cjs` checks the published V1 view with a disposable guest and read-only Sepolia calls. `TEST_CLASS_INBOX=yes node scripts/community-service-qa.cjs` creates and withdraws one temporary pending application on the class service. No public chain writes are involved.
+
 ## Published coursework snapshot
 
 - This repository publishes the application source, tests, and execution records. Course reports, presentation files, and speaker notes are maintained separately.
@@ -53,6 +74,7 @@ Switching to wallet mode asks for confirmation before ending a running sandbox. 
 
 ```text
 Browser interface and purpose storage
+        +-- Signed class member actions -> CloudBase function -> private roster and claims
         | ethers.js / EIP-1193
         +-- Browser sandbox: Ganache EVM, simulated accounts and ETH
         +-- Connected wallet: selected Ethereum-compatible RPC network
@@ -61,7 +83,7 @@ Browser interface and purpose storage
                     fixed owners + approvals + ETH
 ```
 
-The full payment purpose stays off chain; the contract stores its hash. A hash protects integrity, not availability or confidentiality of easily guessed text. The prototype has no shared metadata server, so managers share the purpose text separately. The interface shows the latest 50 requests and the latest 20 events in its queried block range; these are not an unlimited archive.
+The contract stores a Keccak-256 digest of the purpose. Direct proposal text stays in the submitting browser. For a member reimbursement, the signed-in member and managers can reconstruct the label from the shared claim. The UI verifies the digest before showing a match. A digest alone guarantees neither availability nor confidentiality.
 
 Each payment card reads its own contract event logs by indexed request number. The history opens with the newest events and shows the manager address, confirmed block, transaction hash and, when available, the UTC block time. On Ethereum mainnet and Sepolia the hash links to the network's explorer. The local sandbox displays the hash directly. Use **Show earlier events** or **Load earlier blocks** to read back to the submission. The interface reads at most 1,000 blocks per query and reduces this range if the provider reports a limit. **Refresh records** reloads an open history against the latest block.
 
@@ -74,6 +96,8 @@ The CloudBase site hosts the classroom sandbox. During the live wallet check, Me
 The browser reads `web/networks.json` (served as `networks.json`) on each wallet connection. Each entry maps a positive decimal chain ID string to a display name. The default IDs are 1, 11155111, 1337 and 31337. To support a course-approved cloud EVM, confirm its chain ID with the operator and the instructor, add the ID and name, then rebuild and deploy the frontend. The interface uses ETH amounts with 18 decimals; list only networks that use that denomination. Users select the matching network in their wallet and enter the contract address deployed on that chain. The app checks the runtime bytecode, owners and threshold on the selected network. Configuring an ID does not deploy the contract. For configured chains without a built-in explorer link the receipt displays its transaction hash.
 
 ## Tests and evidence
+
+The December run covers 32 contract cases, five signed community workflow tests, seven end-to-end browser scenarios, and nine shared-service checks. See [browser workflow](evidence/community-local.json), [service checks](evidence/community-service.json), and [CloudBase file verification](evidence/cloudbase-release-2026-12-16.json).
 
 `npm test` recompiles the Solidity sources before running the suite. The tests check the compiled artifacts against their source hashes and deploy them on isolated Ganache providers. `evidence/contract-test-results.json` records the execution environment, source hash and 29 scenario results. `evidence/contract-gas.json` records receipt gas for one local canonical lifecycle. Scenarios include unauthorized actions, duplicate/missing approvals, revocation, insufficient balance and retry, exactly-once payment, a reverting receiver, competing requests and reentrant owner-recipients.
 

@@ -21,6 +21,11 @@ contract CommunityTreasury {
     Transaction[] private transactions;
     mapping(uint256 => mapping(address => bool)) public isConfirmed;
     bool private entered;
+    mapping(uint256 => bool) public isCancelled;
+
+    error AlreadyCancelled(uint256 txIndex);
+    error NotProposer(address caller);
+    event CancelTransaction(address indexed owner, uint256 indexed txIndex);
 
     event Deposit(address indexed sender, uint256 amount, uint256 balance);
     event SubmitTransaction(
@@ -104,6 +109,15 @@ contract CommunityTreasury {
         emit RevokeConfirmation(msg.sender, txIndex);
     }
 
+    /// @notice The proposer may permanently close a request until execution.
+    /// Historical approvals remain visible, but can never be used after cancellation.
+    function cancelTransaction(uint256 txIndex) external onlyOwner {
+        Transaction storage transaction = pendingTransaction(txIndex);
+        if (transaction.proposer != msg.sender) revert NotProposer(msg.sender);
+        isCancelled[txIndex] = true;
+        emit CancelTransaction(msg.sender, txIndex);
+    }
+
     function executeTransaction(uint256 txIndex) external onlyOwner nonReentrant {
         Transaction storage transaction = pendingTransaction(txIndex);
         if (transaction.numConfirmations < REQUIRED_CONFIRMATIONS) {
@@ -152,5 +166,6 @@ contract CommunityTreasury {
         if (txIndex >= transactions.length) revert TransactionDoesNotExist(txIndex);
         transaction = transactions[txIndex];
         if (transaction.executed) revert AlreadyExecuted(txIndex);
+        if (isCancelled[txIndex]) revert AlreadyCancelled(txIndex);
     }
 }

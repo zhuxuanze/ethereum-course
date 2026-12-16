@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-11-25T13:23:21.446Z",
-  "finishedAt": "2026-11-25T13:23:24.937Z",
+  "startedAt": "2026-12-16T12:25:58.838Z",
+  "finishedAt": "2026-12-16T12:26:02.486Z",
   "environment": {
     "chain": "isolated in-process Ganache",
     "chainId": 1337,
@@ -8,81 +8,81 @@
     "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
     "optimizerRuns": 200,
     "node": "v24.21.0",
-    "sourceSha256": "68f52ec3c1b91c0f371b6bdc7f403ea62a868fe0b0db02d99d381f15efe080f8"
+    "sourceSha256": "d434fb5d41ac8e6d7e2f0050032a729a9fdd98226a442e39b6a8e4529f099fe1"
   },
-  "total": 29,
-  "passed": 29,
+  "total": 32,
+  "passed": 32,
   "failed": 0,
   "tests": [
     {
       "name": "constructor stores three distinct owners and a fixed threshold of two",
       "status": "passed",
-      "durationMs": 212
+      "durationMs": 182
     },
     {
       "name": "constructor rejects a zero owner",
       "status": "passed",
-      "durationMs": 60
+      "durationMs": 55
     },
     {
       "name": "constructor rejects duplicate owners",
       "status": "passed",
-      "durationMs": 57
+      "durationMs": 52
     },
     {
       "name": "any supporter can deposit ETH and the receipt emits the correct balance",
       "status": "passed",
-      "durationMs": 59
+      "durationMs": 54
     },
     {
       "name": "submission records exact payment fields and does not implicitly approve",
       "status": "passed",
-      "durationMs": 80
+      "durationMs": 71
     },
     {
       "name": "a non-owner cannot submit a request",
       "status": "passed",
-      "durationMs": 50
+      "durationMs": 46
     },
     {
       "name": "a non-owner cannot confirm a request",
       "status": "passed",
-      "durationMs": 75
+      "durationMs": 65
     },
     {
       "name": "a non-owner cannot revoke another owner approval",
       "status": "passed",
-      "durationMs": 92
+      "durationMs": 83
     },
     {
       "name": "a non-owner cannot execute an otherwise approved payment",
       "status": "passed",
-      "durationMs": 108
+      "durationMs": 95
     },
     {
       "name": "submission rejects the zero recipient",
       "status": "passed",
-      "durationMs": 46
+      "durationMs": 42
     },
     {
       "name": "submission rejects a zero amount",
       "status": "passed",
-      "durationMs": 50
+      "durationMs": 41
     },
     {
       "name": "submission rejects an empty description commitment",
       "status": "passed",
-      "durationMs": 47
+      "durationMs": 41
     },
     {
       "name": "nonexistent request identifiers are rejected by reads and all actions",
       "status": "passed",
-      "durationMs": 62
+      "durationMs": 54
     },
     {
       "name": "one owner cannot count a duplicate approval twice",
       "status": "passed",
-      "durationMs": 95
+      "durationMs": 85
     },
     {
       "name": "zero approvals cannot release funds",
@@ -92,72 +92,87 @@
     {
       "name": "one approval cannot release funds even in a mined transaction",
       "status": "passed",
-      "durationMs": 108
+      "durationMs": 92
     },
     {
       "name": "two distinct approvals allow exactly the requested ETH transfer",
       "status": "passed",
-      "durationMs": 136
+      "durationMs": 120
     },
     {
       "name": "the third owner can execute a payment approved by the other two",
       "status": "passed",
-      "durationMs": 121
+      "durationMs": 111
     },
     {
       "name": "revocation removes authority until a second distinct approval is restored",
       "status": "passed",
-      "durationMs": 164
+      "durationMs": 158
     },
     {
       "name": "an owner cannot revoke an approval they did not give",
       "status": "passed",
-      "durationMs": 82
+      "durationMs": 71
     },
     {
       "name": "insufficient balance rejects execution and a later deposit permits retry",
       "status": "passed",
-      "durationMs": 147
+      "durationMs": 140
     },
     {
       "name": "an executed request cannot pay twice",
       "status": "passed",
-      "durationMs": 131
+      "durationMs": 129
     },
     {
       "name": "executed requests reject further confirmations and revocations",
       "status": "passed",
-      "durationMs": 120
+      "durationMs": 112
     },
     {
       "name": "a reverting receiver rolls back execution and can be paid after recovery",
       "status": "passed",
-      "durationMs": 150
+      "durationMs": 158
     },
     {
       "name": "an owner-recipient cannot reenter the same request",
       "status": "passed",
-      "durationMs": 218
+      "durationMs": 205
     },
     {
       "name": "an owner-recipient cannot reenter a different approved request",
       "status": "passed",
-      "durationMs": 285
+      "durationMs": 279
     },
     {
       "name": "approval count matches the set of owners across revoke and reconfirm sequences",
       "status": "passed",
-      "durationMs": 292
+      "durationMs": 301
     },
     {
       "name": "competing approved requests cannot spend more than the current treasury balance",
       "status": "passed",
-      "durationMs": 186
+      "durationMs": 174
     },
     {
       "name": "canonical lifecycle records actual gas used by mined transactions",
       "status": "passed",
-      "durationMs": 149
+      "durationMs": 151
+    },
+    {
+      "name": "only the proposer may cancel an unpaid request",
+      "status": "passed",
+      "durationMs": 78
+    },
+    {
+      "name": "cancel after quorum freezes all actions, keeps votes and transfers nothing",
+      "status": "passed",
+      "durationMs": 138
+    },
+    {
+      "name": "cancelling one request does not affect others and a paid request cannot be cancelled",
+      "status": "passed",
+      "durationMs": 163
     }
   ],
   "limitations": [

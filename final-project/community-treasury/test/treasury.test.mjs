@@ -360,3 +360,37 @@ after(() => {
   fs.writeFileSync(path.join(ROOT, 'evidence/contract-gas.json'), `${JSON.stringify({ measuredAt: report.finishedAt, environment, observations: gasObservations,
     interpretation: 'Single-run local transaction gas observations, not monetary cost estimates or a throughput benchmark.' }, null, 2)}\n`);
 });
+
+caseTest('only the proposer may cancel an unpaid request', async f => {
+  const id = await submit(f);
+  for (const [index, error] of [[1, 'NotProposer'], [3, 'NotOwner']]) {
+    await expectError(() => f.treasury.connect(f.signers[index]).cancelTransaction.staticCall(id), f.treasury, error);
+  }
+  await expectError(() => f.treasury.cancelTransaction.staticCall(25), f.treasury, 'TransactionDoesNotExist');
+  assert.equal(await f.treasury.isCancelled(id), false);
+});
+
+caseTest('cancel after quorum freezes all actions, keeps votes and transfers nothing', async f => {
+  const id = await submit(f);
+  await approveTwo(f, id);
+  const before = await f.provider.getBalance(f.treasuryAddress);
+  const result = await receipt(f.treasury.cancelTransaction(id));
+  const event = f.treasury.interface.parseLog(result.logs[0]);
+  assert.equal(event.name, 'CancelTransaction');
+  assert.equal(event.args.owner, f.owners[0]);
+  assert.equal(event.args.txIndex, id);
+  assert.equal(await f.treasury.isCancelled(id), true);
+  for (const method of ['cancelTransaction','executeTransaction','revokeConfirmation','confirmTransaction']) {
+    await expectError(() => f.treasury[method].staticCall(id), f.treasury, 'AlreadyCancelled');
+  }
+  assert.equal((await f.treasury.getTransaction(id))[5], 2n);
+  assert.equal(await f.provider.getBalance(f.treasuryAddress), before);
+});
+
+caseTest('cancelling one request does not affect others and a paid request cannot be cancelled', async f => {
+  await receipt(f.treasury.cancelTransaction(await submit(f)));
+  const id = await submit(f);
+  await approveTwo(f, id);
+  await receipt(f.treasury.executeTransaction(id));
+  await expectError(() => f.treasury.cancelTransaction.staticCall(id), f.treasury, 'AlreadyExecuted');
+});

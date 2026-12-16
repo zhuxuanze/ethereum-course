@@ -1,0 +1,7 @@
+{
+  "name": "g1-treasury-community",
+  "private": true,
+  "type": "commonjs",
+  "main": "index.js",
+  "dependencies": {"@cloudbase/node-sdk": "4.2.2", "ethers": "6.15.0"}
+}

@@ -1,15 +1,15 @@
 {
-  "builtAt": "2026-11-25T13:42:32.589Z",
+  "builtAt": "2026-12-16T12:26:03.146Z",
   "files": [
     {
       "path": "app.js",
-      "bytes": 45549,
-      "sha256": "a039059b942b0b726a564adca0f22862b499be322300aad60aeb00a98e5fca90"
+      "bytes": 46712,
+      "sha256": "2daad7faff413bb2e251d2de889396b53d02e0f93c335bc590f42db61696c205"
     },
     {
       "path": "artifacts/CommunityTreasury.json",
-      "bytes": 22208,
-      "sha256": "080075086012cd8f58730a0d78b67d05f8783ce095056650998120d1a5dbe408"
+      "bytes": 24963,
+      "sha256": "6c6328f8703d7cae3e2511408031dd82193f762649ef7acf87873c5584fbe020"
     },
     {
       "path": "assets/Instrument-Sans-OFL.txt",
@@ -27,19 +27,29 @@
       "sha256": "4240836946c2ccceca0d238c0e10b693265f01fd4e251ab9a9d33d0d1f5dc770"
     },
     {
+      "path": "community-model.js",
+      "bytes": 4294,
+      "sha256": "d5021dfaf6e49882a1e0f3c74ae61849fe4ff9c2c831796993f28f3ec0e2a038"
+    },
+    {
+      "path": "community.js",
+      "bytes": 13211,
+      "sha256": "9d2c4e400fad9d52f278d34f2f3dd9ab4393a884e51085f24efb321dc5e8aa08"
+    },
+    {
       "path": "deploy-sepolia.html",
-      "bytes": 2954,
-      "sha256": "c1a3a1ba00fe7cc15b3d9af0a63528f04f5934551f69c00ce46767e9892832ee"
+      "bytes": 3111,
+      "sha256": "f6b57673f00cd6cabeb2d716a063c3a63b943057369584fb196a5d9d3acada52"
     },
     {
       "path": "deploy-sepolia.js",
-      "bytes": 11497,
-      "sha256": "2dd22d02ec5ab435006cb6cda08a4a4c5197d8f4cf1318a897d3cc9c16ca5a32"
+      "bytes": 11501,
+      "sha256": "3a0f964f7d42000a0cffccc2bc00a924a8ae48714b0a727421982bca62fdad8e"
     },
     {
       "path": "index.html",
-      "bytes": 10065,
-      "sha256": "b54335b04800d34cd6dc89d2122a4e7e0884ad2db9aaefd46388334aba5128dd"
+      "bytes": 11767,
+      "sha256": "0a12f431ceb59ff69cf419a6e0a854e08df24fdc54e71dd85beab795a1dc755a"
     },
     {
       "path": "networks.json",
@@ -48,8 +58,8 @@
     },
     {
       "path": "styles.css",
-      "bytes": 23642,
-      "sha256": "b674aadb1168493c1070d41086e6bf735b0ea93b8df9dbd07b5ad01787c2fd8a"
+      "bytes": 24861,
+      "sha256": "b3c165aa3b0a0f189b42eaf4d4b20513d45df44cde940b6a82a26bf4079df272"
     },
     {
       "path": "vendor/ethers.LICENSE.md",

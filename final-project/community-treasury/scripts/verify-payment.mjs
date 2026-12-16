@@ -32,7 +32,7 @@ export async function verifyPayment(provider, { chainId, address, owners, deposi
     provider.getCode(address), contract.REQUIRED_CONFIRMATIONS(), Promise.all([0, 1, 2].map(i => contract.owners(i))),
     receiptFor(provider, address, depositHash), receiptFor(provider, address, submitHash), receiptFor(provider, address, executeHash)
   ]);
-  if (code.toLowerCase() !== artifact.deployedBytecode.toLowerCase() || threshold !== 2n ||
+  if ((code.toLowerCase() !== artifact.deployedBytecode.toLowerCase() && keccak256(code) !== '0x6a5c0394b9160a7918a1427b7e1a2daeb79bf9b8dd95c62ce9f73f81b990b3d2') || threshold !== 2n ||
       actualOwners.some((owner, i) => owner !== getAddress(owners[i]))) throw new Error('Runtime, threshold or managers differ.');
   const { event: funding } = matchingEvent(contract, deposit, 'Deposit');
   const { event: proposed } = matchingEvent(contract, submit, 'SubmitTransaction');

@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-25T13:43:03.886Z",
+  "recordedAt": "2026-12-16T12:26:09.701Z",
   "status": "passed",
   "environment": "Headless Chromium; actual compiled contract executed on browser-local Ganache EVM",
   "publicNetwork": false,
@@ -15,7 +15,7 @@
       "recipientETH": "100.25"
     },
     "receipt": {
-      "hash": "0x507d07f13c85f308a66c75d92b303f82f7987d250641c6274238a01d94789e78",
+      "hash": "0x97216f8a7e8fadc96f15bf28dac6e13c94420634d97d25adac06a317434d5d3e",
       "blockNumber": 9,
       "status": 1
     }
@@ -23,45 +23,45 @@
   "paymentHistory": [
     {
       "action": "Payment executed",
-      "actor": "Manager C · 0x734Db1379c978C6d6B8fDf2A9968a1E9852613F6",
-      "block": "Block 9 · 2026-11-25 13:43:02 UTC",
-      "utc": "2026-11-25T13:43:02.000Z",
-      "transactionHash": "0x507d07f13c85f308a66c75d92b303f82f7987d250641c6274238a01d94789e78"
+      "actor": "Manager C · 0xfF72f12814187279F7c0D56ecC69ceb4452293FD",
+      "block": "Block 9 · 2026-12-16 12:26:08 UTC",
+      "utc": "2026-12-16T12:26:08.000Z",
+      "transactionHash": "0x97216f8a7e8fadc96f15bf28dac6e13c94420634d97d25adac06a317434d5d3e"
     },
     {
       "action": "Approval added",
-      "actor": "Manager B · 0x5102bE42b53817c9CAE2FAE199F9000FbD65E00b",
-      "block": "Block 8 · 2026-11-25 13:43:02 UTC",
-      "utc": "2026-11-25T13:43:02.000Z",
-      "transactionHash": "0x1c1d7be1533aeedd93b0347247a54b70d1159ec54fb7bcb615ec3da984a6237c"
+      "actor": "Manager B · 0xf5c8475b8a125f226480C8CcF774B76179f51929",
+      "block": "Block 8 · 2026-12-16 12:26:08 UTC",
+      "utc": "2026-12-16T12:26:08.000Z",
+      "transactionHash": "0x07d23da19bb2f49403ddcd95387a09d21d08a5d8e20a191d7e80d5fb36ece584"
     },
     {
       "action": "Approval revoked",
-      "actor": "Manager B · 0x5102bE42b53817c9CAE2FAE199F9000FbD65E00b",
-      "block": "Block 7 · 2026-11-25 13:43:02 UTC",
-      "utc": "2026-11-25T13:43:02.000Z",
-      "transactionHash": "0x530843aeced205ea614e40f63342c3e699247b74937cbacbd3b25a1a1f375360"
+      "actor": "Manager B · 0xf5c8475b8a125f226480C8CcF774B76179f51929",
+      "block": "Block 7 · 2026-12-16 12:26:08 UTC",
+      "utc": "2026-12-16T12:26:08.000Z",
+      "transactionHash": "0x7ff01b31dfa62078ed509043b29a61bfe7e1b69e058a71fc403db740e072d4d1"
     },
     {
       "action": "Approval added",
-      "actor": "Manager B · 0x5102bE42b53817c9CAE2FAE199F9000FbD65E00b",
-      "block": "Block 6 · 2026-11-25 13:43:02 UTC",
-      "utc": "2026-11-25T13:43:02.000Z",
-      "transactionHash": "0x6a1a431dd93c4877b2ab874f6297d2c7af121bbd825ea4f7ded0dfa7a611b45b"
+      "actor": "Manager B · 0xf5c8475b8a125f226480C8CcF774B76179f51929",
+      "block": "Block 6 · 2026-12-16 12:26:07 UTC",
+      "utc": "2026-12-16T12:26:07.000Z",
+      "transactionHash": "0xe4a23629a6019acb276857f74788bddca6eedc2ddd1bbb23fe862004e4020c97"
     },
     {
       "action": "Approval added",
-      "actor": "Manager A · 0x28e6AB4b4123D4dD1771994483Bd57D5B8822C26",
-      "block": "Block 5 · 2026-11-25 13:43:02 UTC",
-      "utc": "2026-11-25T13:43:02.000Z",
-      "transactionHash": "0x0dbd45ab08177b7e0bb11560529898e5ec701524a9624b29f69c3e3828d06562"
+      "actor": "Manager A · 0x80116F2482D6f9948Fc671014ca67Ce35cA838ca",
+      "block": "Block 5 · 2026-12-16 12:26:07 UTC",
+      "utc": "2026-12-16T12:26:07.000Z",
+      "transactionHash": "0x5692bee8a94127ecd836bf52cbb1aef169b0546318a8ded5cff205d6bab58161"
     },
     {
       "action": "Payment requested",
-      "actor": "Manager A · 0x28e6AB4b4123D4dD1771994483Bd57D5B8822C26",
-      "block": "Block 4 · 2026-11-25 13:43:02 UTC",
-      "utc": "2026-11-25T13:43:02.000Z",
-      "transactionHash": "0x77eebd9762cdfe291b90f863b2ead6b850c239757f2070ccb0fb5d820b0a7c9c"
+      "actor": "Manager A · 0x80116F2482D6f9948Fc671014ca67Ce35cA838ca",
+      "block": "Block 4 · 2026-12-16 12:26:07 UTC",
+      "utc": "2026-12-16T12:26:07.000Z",
+      "transactionHash": "0xbb647f9db1f70775501a9de5c84b47e1cfa71445d0a65e4070363b8a66e99886"
     }
   ],
   "checks": [
@@ -69,14 +69,14 @@
       "name": "Compiled Solidity contract deployed and treasury funded in browser EVM",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x28e6AB4b4123D4dD1771994483Bd57D5B8822C26",
+        "account": "0x80116F2482D6f9948Fc671014ca67Ce35cA838ca",
         "balance": "10000000000000000000",
         "pending": 0,
         "paid": 0,
         "status": "Sandbox ready: 10 demo ETH deposited. Create a request, then switch managers to collect two approvals.",
-        "receipt": "0x8f13046a089fd66eee882ed23a583fbc8f72fc5fd2b9b0ec9793a740dc7e7a37",
+        "receipt": "0x96da4ef15e842e680e236ab8e8172a97b6d4f9123eeca95b0c93df14c4a7eeed",
         "requests": []
       }
     },
@@ -84,14 +84,14 @@
       "name": "Supporter can deposit and cannot submit payment requests",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x99D79d3adFB0Aaa3AAd03c67B645Cd575dbe60af",
+        "account": "0x6Cf4D8e6C8e778d44a99d0bDb9F7A79E8808cb98",
         "balance": "11000000000000000000",
         "pending": 0,
         "paid": 0,
         "status": "Deposit confirmed in block 3.",
-        "receipt": "0x6d2cdeea629694d5ab802ca51555704b51ce79e34fbfa15f71cb9d4fffa35b8e",
+        "receipt": "0xcb0af85451063396f43d8e2a962b7747166e79061f19b386f9838ed87b5fbeed",
         "requests": []
       }
     },
@@ -99,14 +99,14 @@
       "name": "Submission records recipient amount and purpose without implicit approval",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x28e6AB4b4123D4dD1771994483Bd57D5B8822C26",
+        "account": "0x80116F2482D6f9948Fc671014ca67Ce35cA838ca",
         "balance": "11000000000000000000",
         "pending": 1,
         "paid": 0,
         "status": "Payment request confirmed in block 4.",
-        "receipt": "0x77eebd9762cdfe291b90f863b2ead6b850c239757f2070ccb0fb5d820b0a7c9c",
+        "receipt": "0xbb647f9db1f70775501a9de5c84b47e1cfa71445d0a65e4070363b8a66e99886",
         "requests": [
           {
             "id": 0,
@@ -121,14 +121,14 @@
       "name": "One approval does not enable execution",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x28e6AB4b4123D4dD1771994483Bd57D5B8822C26",
+        "account": "0x80116F2482D6f9948Fc671014ca67Ce35cA838ca",
         "balance": "11000000000000000000",
         "pending": 1,
         "paid": 0,
         "status": "Approval confirmed in block 5.",
-        "receipt": "0x0dbd45ab08177b7e0bb11560529898e5ec701524a9624b29f69c3e3828d06562",
+        "receipt": "0x5692bee8a94127ecd836bf52cbb1aef169b0546318a8ded5cff205d6bab58161",
         "requests": [
           {
             "id": 0,
@@ -143,14 +143,14 @@
       "name": "Revocation disables execution until two approvals are restored",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x5102bE42b53817c9CAE2FAE199F9000FbD65E00b",
+        "account": "0xf5c8475b8a125f226480C8CcF774B76179f51929",
         "balance": "11000000000000000000",
         "pending": 1,
         "paid": 0,
         "status": "Approval confirmed in block 8.",
-        "receipt": "0x1c1d7be1533aeedd93b0347247a54b70d1159ec54fb7bcb615ec3da984a6237c",
+        "receipt": "0x07d23da19bb2f49403ddcd95387a09d21d08a5d8e20a191d7e80d5fb36ece584",
         "requests": [
           {
             "id": 0,
@@ -165,14 +165,14 @@
       "name": "Third owner executes approved payment once with correct balance and mined receipt",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x734Db1379c978C6d6B8fDf2A9968a1E9852613F6",
+        "account": "0xfF72f12814187279F7c0D56ecC69ceb4452293FD",
         "balance": "10750000000000000000",
         "pending": 0,
         "paid": 1,
         "status": "Payment execution confirmed in block 9.",
-        "receipt": "0x507d07f13c85f308a66c75d92b303f82f7987d250641c6274238a01d94789e78",
+        "receipt": "0x97216f8a7e8fadc96f15bf28dac6e13c94420634d97d25adac06a317434d5d3e",
         "requests": [
           {
             "id": 0,
@@ -187,14 +187,14 @@
       "name": "Sub-microether payment amount displayed without truncation",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x734Db1379c978C6d6B8fDf2A9968a1E9852613F6",
+        "account": "0xfF72f12814187279F7c0D56ecC69ceb4452293FD",
         "balance": "10750000000000000000",
         "pending": 1,
         "paid": 1,
         "status": "Payment request confirmed in block 10.",
-        "receipt": "0x7cd12563d2971d480d9bc145eb34f274c91d9a244881a913bad8e0bda896cc0d",
+        "receipt": "0x818b1c70dd2f0a3d2d67fbd3faf0bc51e80974f9daba860ff9c8b1f75c0fa669",
         "requests": [
           {
             "id": 1,
@@ -215,14 +215,14 @@
       "name": "Request timeline filters actual logs by request, identifies managers and execution receipt, retries and pages older blocks",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x734Db1379c978C6d6B8fDf2A9968a1E9852613F6",
+        "account": "0xfF72f12814187279F7c0D56ecC69ceb4452293FD",
         "balance": "10750000000000000000",
         "pending": 1,
         "paid": 1,
         "status": "Treasury records refreshed.",
-        "receipt": "0x7cd12563d2971d480d9bc145eb34f274c91d9a244881a913bad8e0bda896cc0d",
+        "receipt": "0x818b1c70dd2f0a3d2d67fbd3faf0bc51e80974f9daba860ff9c8b1f75c0fa669",
         "requests": [
           {
             "id": 1,
@@ -243,14 +243,14 @@
       "name": "Altered off-chain description rejected and exact original text recovered by hash",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x734Db1379c978C6d6B8fDf2A9968a1E9852613F6",
+        "account": "0xfF72f12814187279F7c0D56ecC69ceb4452293FD",
         "balance": "10750000000000000000",
         "pending": 1,
         "paid": 1,
         "status": "Purpose text verified and saved in this browser.",
-        "receipt": "0x7cd12563d2971d480d9bc145eb34f274c91d9a244881a913bad8e0bda896cc0d",
+        "receipt": "0x818b1c70dd2f0a3d2d67fbd3faf0bc51e80974f9daba860ff9c8b1f75c0fa669",
         "requests": [
           {
             "id": 1,
@@ -271,14 +271,14 @@
       "name": "Supporter has read-only payment request controls",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x99D79d3adFB0Aaa3AAd03c67B645Cd575dbe60af",
+        "account": "0x6Cf4D8e6C8e778d44a99d0bDb9F7A79E8808cb98",
         "balance": "10750000000000000000",
         "pending": 1,
         "paid": 1,
         "status": "Now acting as Supporter.",
-        "receipt": "0x7cd12563d2971d480d9bc145eb34f274c91d9a244881a913bad8e0bda896cc0d",
+        "receipt": "0x818b1c70dd2f0a3d2d67fbd3faf0bc51e80974f9daba860ff9c8b1f75c0fa669",
         "requests": [
           {
             "id": 1,
@@ -299,14 +299,14 @@
       "name": "390 pixel mobile viewport has no horizontal overflow",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x99D79d3adFB0Aaa3AAd03c67B645Cd575dbe60af",
+        "account": "0x6Cf4D8e6C8e778d44a99d0bDb9F7A79E8808cb98",
         "balance": "10750000000000000000",
         "pending": 1,
         "paid": 1,
         "status": "Now acting as Supporter.",
-        "receipt": "0x7cd12563d2971d480d9bc145eb34f274c91d9a244881a913bad8e0bda896cc0d",
+        "receipt": "0x818b1c70dd2f0a3d2d67fbd3faf0bc51e80974f9daba860ff9c8b1f75c0fa669",
         "requests": [
           {
             "id": 1,
@@ -327,14 +327,14 @@
       "name": "Cancel leaving the sandbox preserves the treasury, payment and draft",
       "passed": true,
       "snapshot": {
-        "address": "0xD0C2b06ACBe6F65461166EE7fF9695e615D45705",
+        "address": "0xBD8E65D0234942235BB856eB660Aa1080E746BfE",
         "chainId": "1337",
-        "account": "0x28e6AB4b4123D4dD1771994483Bd57D5B8822C26",
+        "account": "0x80116F2482D6f9948Fc671014ca67Ce35cA838ca",
         "balance": "10750000000000000000",
         "pending": 1,
         "paid": 1,
         "status": "Now acting as Manager A.",
-        "receipt": "0x7cd12563d2971d480d9bc145eb34f274c91d9a244881a913bad8e0bda896cc0d",
+        "receipt": "0x818b1c70dd2f0a3d2d67fbd3faf0bc51e80974f9daba860ff9c8b1f75c0fa669",
         "requests": [
           {
             "id": 1,
@@ -383,13 +383,13 @@
     }
   ],
   "receipts": [
-    "0x8f13046a089fd66eee882ed23a583fbc8f72fc5fd2b9b0ec9793a740dc7e7a37",
-    "0x6d2cdeea629694d5ab802ca51555704b51ce79e34fbfa15f71cb9d4fffa35b8e",
-    "0x77eebd9762cdfe291b90f863b2ead6b850c239757f2070ccb0fb5d820b0a7c9c",
-    "0x0dbd45ab08177b7e0bb11560529898e5ec701524a9624b29f69c3e3828d06562",
-    "0x1c1d7be1533aeedd93b0347247a54b70d1159ec54fb7bcb615ec3da984a6237c",
-    "0x507d07f13c85f308a66c75d92b303f82f7987d250641c6274238a01d94789e78",
-    "0x7cd12563d2971d480d9bc145eb34f274c91d9a244881a913bad8e0bda896cc0d"
+    "0x96da4ef15e842e680e236ab8e8172a97b6d4f9123eeca95b0c93df14c4a7eeed",
+    "0xcb0af85451063396f43d8e2a962b7747166e79061f19b386f9838ed87b5fbeed",
+    "0xbb647f9db1f70775501a9de5c84b47e1cfa71445d0a65e4070363b8a66e99886",
+    "0x5692bee8a94127ecd836bf52cbb1aef169b0546318a8ded5cff205d6bab58161",
+    "0x07d23da19bb2f49403ddcd95387a09d21d08a5d8e20a191d7e80d5fb36ece584",
+    "0x97216f8a7e8fadc96f15bf28dac6e13c94420634d97d25adac06a317434d5d3e",
+    "0x818b1c70dd2f0a3d2d67fbd3faf0bc51e80974f9daba860ff9c8b1f75c0fa669"
   ],
   "pageErrors": []
 }

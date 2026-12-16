@@ -51,7 +51,7 @@ async function walletProvider(wallet, revision) {
 }
 
 async function loadArtifact() {
-  const response = await fetch('./artifacts/CommunityTreasury.json');
+  const response = await fetch('./artifacts/CommunityTreasury.json?v=2');
   if (!response.ok) throw new Error('The compiled treasury contract could not be loaded.');
   return response.json();
 }

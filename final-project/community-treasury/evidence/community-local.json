@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-16T12:26:09.429Z",
+  "url": "http://127.0.0.1:8874/",
+  "network": "Browser-only Ganache 1337",
+  "checks": [
+    "Separate applicant and guest views",
+    "Decline, reapply and admit without granting proposal rights",
+    "Withdrawal, per-account read status and exclusive review",
+    "Matched recipient, value and purpose digest, restored notes, two votes without automatic payout",
+    "Member paid exactly 0.125 demo ETH, receipt and member statistics verified",
+    "Permanent cancellation reflected in inbox, activity, filters and balance",
+    "375px layout and reset isolation"
+  ],
+  "transfer": {
+    "hash": "0xa90f413dc973dc06189c6f6ef563167383d49723a1e608e0874129f13536391a",
+    "block": 6,
+    "status": 1,
+    "recipientETH": "100.125"
+  }
+}

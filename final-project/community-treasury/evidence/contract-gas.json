@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-25T13:23:24.937Z",
+  "measuredAt": "2026-12-16T12:26:02.486Z",
   "environment": {
     "chain": "isolated in-process Ganache",
     "chainId": 1337,
@@ -7,56 +7,56 @@
     "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
     "optimizerRuns": 200,
     "node": "v24.21.0",
-    "sourceSha256": "68f52ec3c1b91c0f371b6bdc7f403ea62a868fe0b0db02d99d381f15efe080f8"
+    "sourceSha256": "d434fb5d41ac8e6d7e2f0050032a729a9fdd98226a442e39b6a8e4529f099fe1"
   },
   "observations": [
     {
       "operation": "deployment",
-      "gasUsed": "783516",
+      "gasUsed": "853811",
       "status": 1,
-      "transactionHash": "0xd91d9199eff14a44aeb4c23eae94a6fe873a1053541a3d9322935162e8c692e1"
+      "transactionHash": "0x31554f37568cdf23518c2939c0c3f048ea29569a8f3f6a2aba95df3564ab9514"
     },
     {
       "operation": "deposit",
       "gasUsed": "22767",
       "status": 1,
-      "transactionHash": "0x378c1ddbc79e2dbf4ca92c68a6892cc69313255835bd56adcd56ff8ef24d394d"
+      "transactionHash": "0xf8db613c5287af7592b94df3dc6230f12b4172100221ad26c84e0273bf64afb7"
     },
     {
       "operation": "submit",
       "gasUsed": "142609",
       "status": 1,
-      "transactionHash": "0x88f8bf4e6187fd733ba02b9946a0aacaa625dff519d05523cb17ed15618afdbf"
+      "transactionHash": "0xf1be6ce885ddad86a0f56de1664d1630ff56d79b01b6742cddfc9a7e527e1c13"
     },
     {
       "operation": "confirm_first",
-      "gasUsed": "74425",
+      "gasUsed": "76616",
       "status": 1,
-      "transactionHash": "0x78f30b457b8dc3c9bb4cb567a1bf9ad80f6b3cced03a0894c04f071a803c5545"
+      "transactionHash": "0xa90608004006a8c9b83574bc8d94dffff6785af00b2c51a57d50fe0d573d4a04"
     },
     {
       "operation": "confirm_second",
-      "gasUsed": "57325",
+      "gasUsed": "59516",
       "status": 1,
-      "transactionHash": "0xc2a4d65f032341bb54a938c7bc60228bb9ccfd5bd635ff32c47583f08f6de4a8"
+      "transactionHash": "0x4715d2d904f156aeb51985dc9ebc35c5664228528fa2c96e60642b35407bd192"
     },
     {
       "operation": "revoke",
-      "gasUsed": "35369",
+      "gasUsed": "37560",
       "status": 1,
-      "transactionHash": "0xc09429d30856651a5da6316941d6df632829bb3c32ccdb40a8e65c0a01c7b340"
+      "transactionHash": "0x09c2435261bff76b25c759567be1839cbc738ac82e411b685cbe6352a4d9860c"
     },
     {
       "operation": "reconfirm",
-      "gasUsed": "57325",
+      "gasUsed": "59516",
       "status": 1,
-      "transactionHash": "0x14ce02c9072b4b69c9ec739cc662a7a3058b8cd09ae1e1700728460d16ddba12"
+      "transactionHash": "0xcef49edbfa517384dbcd4f49f34f38d4f07d4bc1f4da725067bd284545fa7507"
     },
     {
       "operation": "execute",
-      "gasUsed": "70600",
+      "gasUsed": "72370",
       "status": 1,
-      "transactionHash": "0xb007e543e474817d461f70981b108d1d586aa5ad5b1d0d2030d8567e043db06f"
+      "transactionHash": "0xdd6f58f78194c2869a6d4036f56d2c41eb10a6a5b0952342e74ae11ad1211a8f"
     }
   ],
   "interpretation": "Single-run local transaction gas observations, not monetary cost estimates or a throughput benchmark."

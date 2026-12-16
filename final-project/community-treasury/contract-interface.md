@@ -8,6 +8,7 @@ This is a bounded educational prototype, not an audited custody product. All own
 - `owners(uint256) returns (address)` uses indices 0–2.
 - `isOwner(address) returns (bool)`.
 - `REQUIRED_CONFIRMATIONS() returns (uint256)` is always 2.
+- V2 only: `isCancelled(uint256 txIndex) returns (bool)`. Verify the transaction exists first.
 - `getTransactionCount() returns (uint256)`.
 - `getTransaction(uint256 txIndex) returns (address proposer, address to, uint256 value, bytes32 descriptionHash, bool executed, uint256 numConfirmations)`.
 - `isConfirmed(uint256 txIndex, address owner) returns (bool)`.
@@ -22,7 +23,9 @@ All request actions require an owner account. Submission does not implicitly app
 - `revokeConfirmation(uint256 txIndex)` withdraws the caller's approval before execution.
 - `executeTransaction(uint256 txIndex)` requires two current approvals and enough ETH. A separate transaction explicitly executes payment. It is not triggered automatically by the second approval. A request executes at most once.
 
-Changing any recipient, amount or purpose requires a new request. An old unexecuted request remains pending; owners should revoke their approvals if they no longer authorize it. There is no cancellation state in this bounded version. Pending requests do not reserve funds; sufficient balance is checked at execution time.
+- V2 only: `cancelTransaction(uint256 txIndex)` lets the original proposer cancel before execution, even after two approvals. Votes remain in history. No subsequent vote, revocation, payment or cancellation can succeed for that index.
+
+Changing the recipient, amount or purpose requires a new proposal. V1 has no cancellation operation. Revoking one vote does not close a proposal.
 
 ## Events
 
@@ -30,6 +33,7 @@ Changing any recipient, amount or purpose requires a new request. An old unexecu
 - `SubmitTransaction(address indexed owner, uint256 indexed txIndex, address indexed to, uint256 value, bytes32 descriptionHash)`
 - `ConfirmTransaction(address indexed owner, uint256 indexed txIndex)`
 - `RevokeConfirmation(address indexed owner, uint256 indexed txIndex)`
+- V2 only: `CancelTransaction(address indexed owner, uint256 indexed txIndex)`
 - `ExecuteTransaction(address indexed owner, uint256 indexed txIndex)`
 
 The purpose is stored off chain. Use `ethers.keccak256(ethers.toUtf8Bytes(description))` for its on-chain commitment. The UI must compare the exact stored string's hash with `descriptionHash`, flag mismatches, and never substitute an unverified description without notice. This commitment detects changed text but does not guarantee the description's availability or truth.

@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-16T12:28:10.402794+00:00",
+  "url": "https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.tcloudbaseapp.com/community-treasury/index.html",
+  "manifestSha256": "6c4de15e55803ede53396250166d214cd8a1f7c1a8fd333c1636ffb0e701ee80",
+  "deployedChangedAssets": 8,
+  "verifiedFileHashes": {
+    "app.js": true,
+    "artifacts/CommunityTreasury.json": true,
+    "assets/Instrument-Sans-OFL.txt": true,
+    "assets/instrument-sans-latin.woff2": true,
+    "assets/treasury-sculpture.webp": true,
+    "community-model.js": true,
+    "community.js": true,
+    "deploy-sepolia.html": true,
+    "deploy-sepolia.js": true,
+    "index.html": true,
+    "networks.json": true,
+    "styles.css": true,
+    "vendor/ethers.LICENSE.md": true,
+    "vendor/ethers.umd.min.js": true,
+    "vendor/ganache-project.LICENSE.txt": true,
+    "vendor/ganache.LICENSE.txt": true,
+    "vendor/ganache.min.js": true,
+    "wallet-providers.js": true
+  },
+  "chainDeployment": false
+}

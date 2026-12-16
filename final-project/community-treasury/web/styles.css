@@ -265,3 +265,19 @@ body.busy button:disabled { cursor: wait; }
   .receipt { align-items: flex-start; flex-direction: column; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none !important; transition: none !important; } }
+
+/* Community inbox */
+.community { margin-bottom:1.3rem; scroll-margin-top:6rem; }
+.community h2 .tag { margin-left:.4rem; vertical-align:middle; }
+.community details { margin-top:.9rem; font-size:.89rem; color:var(--muted); line-height:1.5; }
+.community summary { cursor:pointer; font-weight:600; color:var(--indigo); }
+.community fieldset { min-inline-size:0; margin:0; padding:0; border:0; }
+.community small { display:block; color:var(--muted); font-size:.85rem; line-height:1.5; margin:.25rem 0; }
+button.text-link { background:transparent; border:0; padding:0; color:var(--indigo); cursor:pointer; }
+.task-row { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; padding:.8rem 1rem; border-radius:.7rem; border:1px solid var(--border); margin:.55rem 0; }
+.task-row.fresh { background:#f7f5ff; border-color:#dfd8f6; }
+.task-copy { flex:1 1 18rem; min-width:0; overflow-wrap:anywhere; font-size:.94rem; }
+.refund { display:grid; grid-template-columns: minmax(8rem,1fr) 3fr auto; gap:.6rem; margin:.85rem 0 .45rem; }
+.refund input { min-width:0; }
+#inbox { max-height:22rem; overflow:auto; }
+@media(max-width:760px){ .refund { grid-template-columns:1fr; } .community .panel-heading { flex-wrap:wrap; } }

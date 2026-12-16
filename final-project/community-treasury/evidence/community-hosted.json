@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-16T12:28:40.310Z",
+  "url": "https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.tcloudbaseapp.com/community-treasury/index.html",
+  "network": "Browser-only Ganache 1337",
+  "checks": [
+    "Separate applicant and guest views",
+    "Decline, reapply and admit without granting proposal rights",
+    "Withdrawal, per-account read status and exclusive review",
+    "Matched recipient, value and purpose digest, restored notes, two votes without automatic payout",
+    "Member paid exactly 0.125 demo ETH, receipt and member statistics verified",
+    "Permanent cancellation reflected in inbox, activity, filters and balance",
+    "375px layout and reset isolation"
+  ],
+  "transfer": {
+    "hash": "0x84b71ac8a7542da238d8727f298d3c33f738e7c5987f486fcfcc0b156a0790ea",
+    "block": 6,
+    "status": 1,
+    "recipientETH": "100.125"
+  }
+}
