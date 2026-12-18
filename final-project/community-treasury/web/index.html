@@ -11,8 +11,8 @@
   <script defer src="./vendor/ethers.umd.min.js"></script>
   <script defer src="./vendor/ganache.min.js"></script>
   <script defer src="./wallet-providers.js?v=1"></script>
-  <script defer src="./community-model.js?v=2"></script>
-  <script defer src="./community.js?v=2"></script>
+  <script defer src="./community-model.js?v=dec18"></script>
+  <script defer src="./community.js?v=dec18"></script>
   <script defer src="./app.js?v=community2"></script>
 </head>
 <body>
@@ -51,7 +51,7 @@
       </div>
       <form id="wallet-connect-form" class="connection-content" hidden>
         <div class="wallet-choice"><label for="wallet-provider">Browser wallet</label><select id="wallet-provider"></select></div>
-        <div class="connection-copy wallet-contract"><label for="contract-address">Existing treasury contract</label><div class="wallet-inputs"><input id="contract-address" name="contract" placeholder="0x… contract address" autocomplete="off" spellcheck="false" aria-label="Treasury contract address" required><button class="button primary" id="connect-wallet" type="submit">Connect wallet</button></div><p><button class="text-link" id="use-class" type="button">Use class Sepolia address</button> · Check the wallet network before connecting. <a href="./deploy-sepolia.html">Deploy a new Sepolia test treasury</a></p></div>
+        <div class="connection-copy wallet-contract"><label for="contract-address">Existing treasury contract</label><div class="wallet-inputs"><input id="contract-address" name="contract" placeholder="0x… contract address" autocomplete="off" spellcheck="false" aria-label="Treasury contract address" required><button class="button primary" id="connect-wallet" type="submit">Connect wallet</button></div><p><button class="text-link" id="use-class" type="button">Use class Sepolia V2 address</button> · Check the wallet network before connecting. <a href="./deploy-sepolia.html">Deploy a new Sepolia test treasury</a></p></div>
       </form>
       <div id="session-controls" class="session-row" hidden>
         <div id="role-switch-wrap"><label for="demo-role">Act as</label><select id="demo-role"><option value="0">Manager A</option><option value="1">Manager B</option><option value="2">Manager C</option><option value="3">Supporter</option><option value="5">Guest</option></select></div>

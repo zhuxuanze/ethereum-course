@@ -1,7 +1,7 @@
 // Same state transitions in the isolated classroom demo and in the CloudBase function.
 (function (root) {
   'use strict';
-  const address = '0xad162de88c8919187a88ca8ec8d7384f09948297';
+  const address = '0xe11b5f80cd77c4c03e980bcca6fe4e5b26546f77';
   const origin = 'https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.tcloudbaseapp.com';
   const legacy = '0x6a5c0394b9160a7918a1427b7e1a2daeb79bf9b8dd95c62ce9f73f81b990b3d2';
   function check(condition, message) {

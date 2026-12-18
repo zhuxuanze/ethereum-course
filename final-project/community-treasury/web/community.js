@@ -1,8 +1,8 @@
 'use strict';
 const community = { db:null, read:null, revision:0, roster:null };
 const C = CommunityModel;
-const serviceURL = 'https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.ap-shanghai.app.tcloudbase.com/g1-treasury-community/v2';
-const classWallet = () => state.chainId === 11155111n && eq(state.address, C.address) && !state.v2;
+const serviceURL = 'https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.ap-shanghai.app.tcloudbase.com/g1-treasury-community/e11b5f80';
+const classWallet = () => state.chainId === 11155111n && eq(state.address, C.address) && state.v2;
 const viewer = () => state.account.toLowerCase();
 const group = () => state.owners.map(a => a.toLowerCase());
 const hashLabel = text => ethers.keccak256(ethers.toUtf8Bytes(text));

@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-16T12:26:03.146Z",
+  "builtAt": "2026-12-18T02:37:25.296Z",
   "files": [
     {
       "path": "app.js",
@@ -29,12 +29,12 @@
     {
       "path": "community-model.js",
       "bytes": 4294,
-      "sha256": "d5021dfaf6e49882a1e0f3c74ae61849fe4ff9c2c831796993f28f3ec0e2a038"
+      "sha256": "22b8cd4d6a1e1b4b13c3ed421d9ea235a00413a8aab52f6daf77c7f6eb3a66c4"
     },
     {
       "path": "community.js",
-      "bytes": 13211,
-      "sha256": "9d2c4e400fad9d52f278d34f2f3dd9ab4393a884e51085f24efb321dc5e8aa08"
+      "bytes": 13216,
+      "sha256": "07aa98b3e50ce0dae37978dde9981bc1578b85952853e352bf0a30ac2b3199ff"
     },
     {
       "path": "deploy-sepolia.html",
@@ -48,8 +48,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 11767,
-      "sha256": "0a12f431ceb59ff69cf419a6e0a854e08df24fdc54e71dd85beab795a1dc755a"
+      "bytes": 11778,
+      "sha256": "9fc5fddc2492a2b2d49603b07bc9c46cdcbef333901091eb72a097c079b0238f"
     },
     {
       "path": "networks.json",

@@ -3,8 +3,7 @@ const {verifyMessage} = require('ethers');
 const M = require('./community-model.js');
 // Fixed, public owners read from the pinned, immutable Sepolia deployment.
 // Never accept a role, contract, membership status or payment status from the client.
-const owners = ['0xf022a488d7730a66d9aa986077162425ca910200',
-  '0x393576b6763ed1c24d5691afc9cf278382d6afb2', '0x55bb0ab845568fee27e7afa5b2777ce941a10f3b'];
+const owners = ["0x36d75c031f2e84683e4d19a2212f946a3a7bd792", "0xf022a488d7730a66d9aa986077162425ca910200", "0xa3e45104069b225e7b9f70b77ca4ce4b27d0c61d"];
 
 async function handle(input, store, managers = owners) {
   const {account, action, expiry, nonce, signature} = input;
@@ -25,7 +24,7 @@ async function handle(input, store, managers = owners) {
 function cloudStore() {
   const sdk = require('@cloudbase/node-sdk');
   const table = sdk.init({env:'map-of-us-trial-d9fkeswkaf1e1376'}).database().collection('g1_treasury_v2');
-  const _id = 'sepolia-community';
+  const _id = 'sepolia-e11b5f80';
   return {
     async load() {
       const {data} = await table.where({_id}).limit(1).get();

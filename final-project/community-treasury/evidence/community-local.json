@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-16T12:26:09.429Z",
-  "url": "http://127.0.0.1:8874/",
+  "time": "2026-12-18T02:37:49.449Z",
+  "url": "http://127.0.0.1:18972/index.html",
   "network": "Browser-only Ganache 1337",
   "checks": [
     "Separate applicant and guest views",
@@ -12,7 +12,7 @@
     "375px layout and reset isolation"
   ],
   "transfer": {
-    "hash": "0xa90f413dc973dc06189c6f6ef563167383d49723a1e608e0874129f13536391a",
+    "hash": "0x873a3c2c2ea08d3bb9a12a38735ec2d290c50df50252d7690b02d8b5e121052a",
     "block": 6,
     "status": 1,
     "recipientETH": "100.125"

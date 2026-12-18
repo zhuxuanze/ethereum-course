@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "url": "https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.tcloudbaseapp.com/community-treasury/index.html",
+  "chainId": 11155111,
+  "address": "0xE11b5F80CD77C4C03e980bCCA6fE4E5b26546F77",
+  "changedFiles": [
+    "index.html",
+    "community-model.js",
+    "community.js"
+  ],
+  "verified": true,
+  "uploaded": 3,
+  "failed": 0,
+  "manifestSha256": "32943316a451991d1d042452d6b6f288ab676d39ae9f99728091595c8ab18a26"
+}

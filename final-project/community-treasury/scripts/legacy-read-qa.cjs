@@ -36,7 +36,7 @@ const M=require('../functions/treasury-community/community-model.js');
       await page.getByText(/^确定访问$/).click({timeout:20000});
     await page.waitForFunction(()=>typeof state !== 'undefined' && !!window.Ganache && !!window.ethers && !!window.CommunityModel,undefined,{timeout:60000});
     await page.click('#wallet-mode');
-    await page.click('#use-class');
+    await page.fill('#contract-address','0xad162de88c8919187A88cA8eC8D7384f09948297');
     await page.click('#connect-wallet');
     await page.waitForFunction(()=>!state.busy,undefined,{timeout:75000});
     assert.match(await page.innerText('#status-text'),/Connected to Sepolia/);
@@ -44,18 +44,10 @@ const M=require('../functions/treasury-community/community-model.js');
     assert.equal(await page.locator('[data-request-action=cancel]').count(),0);
     const data=await page.evaluate(()=>({address:state.address,chainId:Number(state.chainId),
       managers:state.owners.length,requests:state.requests.map(r=>({id:r.id,confirmations:r.confirmations,executed:r.executed}))}));
-    assert.equal(data.address.toLowerCase(),M.address);
+    assert.equal(data.address.toLowerCase(),'0xad162de88c8919187a88ca8ec8d7384f09948297');
     assert.equal(data.chainId,11155111); assert.equal(data.managers,3);
     assert(data.requests.some(r=>r.id===0));
-    await page.click('[data-task=login]');
-    await page.waitForFunction(()=>!state.busy);
-    assert.match(await page.innerText('#community-note'),/signed in/);
-    await page.click('[data-task=logout]');
-    assert.equal(await page.locator('[data-task=join]').count(),0);
-    const report={time:new Date().toISOString(),url,adapter:'test EIP-1193, live read-only RPC, disposable guest login',...data,signInAndOut:true,chainWrites:0};
-    fs.writeFileSync('evidence/legacy-read.json',JSON.stringify(report,null,2)+'\n');
-    console.log(report);
-  } catch(e) {
-    console.error(e.message.slice(0,260),await page.locator('#status-text').textContent({timeout:500}).catch(()=>''));process.exitCode=1;
+    assert.equal(await page.locator('[data-task=login]').count(),0);
+    console.log('Archived V1 read passed',data);
   } finally {await browser.close();}
-})();
+})().catch(e=>{console.error(e.message);process.exitCode=1});

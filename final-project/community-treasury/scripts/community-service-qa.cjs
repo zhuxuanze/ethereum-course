@@ -5,7 +5,7 @@ const M=require('../functions/treasury-community/community-model.js');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
-const url='https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.ap-shanghai.app.tcloudbase.com/g1-treasury-community/v2';
+const url='https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.ap-shanghai.app.tcloudbase.com/g1-treasury-community/e11b5f80';
 async function main() {
   assert.equal(process.env.TEST_CLASS_INBOX,'yes','Set TEST_CLASS_INBOX=yes to exercise the shared service');
   const wallet=Wallet.createRandom(), guest=Wallet.createRandom(), account=wallet.address.toLowerCase();

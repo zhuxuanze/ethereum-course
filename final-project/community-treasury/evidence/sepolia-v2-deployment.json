@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-12-18T02:36:49.157Z",
+  "chainId": 11155111,
+  "address": "0xE11b5F80CD77C4C03e980bCCA6fE4E5b26546F77",
+  "hash": "0xdef46a1481f26ce3cbb0ac52256bcb12b2b7d43094e78c7442e439f52358250b",
+  "block": 12360007,
+  "status": 1,
+  "owners": [
+    "0x36D75c031f2E84683e4D19A2212f946A3A7Bd792",
+    "0xf022a488D7730A66D9Aa986077162425CA910200",
+    "0xA3E45104069b225e7B9f70B77cA4cE4b27D0C61d"
+  ],
+  "threshold": 2,
+  "creationMatches": true,
+  "runtimeHash": "0xd7cc91f62865a0591c400d794110ca5f9b77cadb6a678e9b52640db7a46eb143",
+  "runtimeMatches": true,
+  "feeETH": "0.005577630132258687",
+  "count": 0,
+  "treasuryETH": "0.0"
+}

@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-16T12:28:40.310Z",
+  "time": "2026-12-18T02:40:02.613Z",
   "url": "https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.tcloudbaseapp.com/community-treasury/index.html",
   "network": "Browser-only Ganache 1337",
   "checks": [
@@ -12,7 +12,7 @@
     "375px layout and reset isolation"
   ],
   "transfer": {
-    "hash": "0x84b71ac8a7542da238d8727f298d3c33f738e7c5987f486fcfcc0b156a0790ea",
+    "hash": "0x27c61252844ada6b2af7abc617c319bf926b88a46db85cbf8da78b12eefe5c99",
     "block": 6,
     "status": 1,
     "recipientETH": "100.125"

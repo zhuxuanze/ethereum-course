@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-18T02:40:07.464Z",
+  "url": "https://map-of-us-trial-d9fkeswkaf1e1376-1518430773.tcloudbaseapp.com/community-treasury/index.html",
+  "adapter": "test EIP-1193, live read-only RPC, disposable guest login",
+  "address": "0xE11b5F80CD77C4C03e980bCCA6fE4E5b26546F77",
+  "chainId": 11155111,
+  "managers": 3,
+  "requests": [],
+  "signInAndOut": true,
+  "chainWrites": 0
+}
