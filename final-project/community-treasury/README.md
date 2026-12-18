@@ -8,6 +8,8 @@ The application runs the compiled Solidity contract on a real, temporary EVM ins
 
 The current class address is [0xE11b5F80CD77C4C03e980bCCA6fE4E5b26546F77](https://sepolia.etherscan.io/address/0xE11b5F80CD77C4C03e980bCCA6fE4E5b26546F77). See [creation and owner verification](evidence/sepolia-v2-deployment.json). Select **Use class Sepolia V2 address**. This classroom configuration uses three accounts controlled by one operator. It demonstrates the address threshold without independent human oversight. V1 payments and roster data remain separate. The V2 deployment started with zero proposals and zero balance.
 
+**Request #0 paid.** All six Sepolia receipts succeeded, including the initial gas top-up. Account 2 deposited 0.0001 test ETH and submitted the proposal. Accounts 2 and 1 approved it. Account 2 then executed the payment in block 12360083. The treasury balance fell from 0.0001 to 0 test ETH and Account 3 gained 0.0001 test ETH. Account 2 paid the execution fee separately. [Verified receipts, events and balances](evidence/sepolia-v2-payment.json) · [Execution on Sepolia](https://sepolia.etherscan.io/tx/0x41ac2f67c5fc42a6a7a9366c9c96403b47831d9662383a2f7c6e9d56d1dfda02)
+
 ## December classroom update
 
 The browser sandbox deploys **V2** on each launch. The existing Sepolia treasury at `0xad162de88c8919187A88cA8eC8D7384f09948297` remains **V1**. The dashboard checks the exact runtime of either version. V1 supports vote revocation only. V2 also lets the proposing manager permanently cancel an unpaid proposal. A new on-chain deployment requires three independently controlled signing addresses. Do not use an exchange deposit address as a signer.

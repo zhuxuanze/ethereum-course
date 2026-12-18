@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-12-18T02:51:49.958Z",
+  "chainId": "11155111",
+  "contractAddress": "0xE11b5F80CD77C4C03e980bCCA6fE4E5b26546F77",
+  "runtimeKeccak256": "0xd7cc91f62865a0591c400d794110ca5f9b77cadb6a678e9b52640db7a46eb143",
+  "owners": [
+    "0x36D75c031f2E84683e4D19A2212f946A3A7Bd792",
+    "0xf022a488D7730A66D9Aa986077162425CA910200",
+    "0xA3E45104069b225e7B9f70B77cA4cE4b27D0C61d"
+  ],
+  "threshold": 2,
+  "requestId": "0",
+  "deposit": {
+    "from": "0xf022a488D7730A66D9Aa986077162425CA910200",
+    "amountWei": "100000000000000",
+    "transactionHash": "0xaaf01ba960dffa5b84b33da32b2896a9a00807003253078d62b2145c5e3b8fbf",
+    "blockHash": "0x611abc3342ebb4988b6dc0c2e435c546c04527a6cb31b6f5e061e65678a00603"
+  },
+  "payment": {
+    "asset": "native ETH",
+    "recipient": "0xA3E45104069b225e7B9f70B77cA4cE4b27D0C61d",
+    "amountWei": "100000000000000",
+    "purposeHash": "0x92ae6c0186e1230008d3252eeb57545c76df075bf5567836b814803bbfa6ff27",
+    "executed": true,
+    "executor": "0xf022a488D7730A66D9Aa986077162425CA910200",
+    "executionFeePayer": "0xf022a488D7730A66D9Aa986077162425CA910200",
+    "executionReceiptHash": "0x41ac2f67c5fc42a6a7a9366c9c96403b47831d9662383a2f7c6e9d56d1dfda02",
+    "executionFeeWei": "508325418600834"
+  },
+  "balances": {
+    "beforeBlock": 12360082,
+    "executionBlock": 12360083,
+    "executionBlockHash": "0x681e789982719ff9505634c9009682406ebfa1b949ec265c6974ed4cf07f7e08",
+    "executionBlockTransactionCount": 196,
+    "treasuryBeforeWei": "100000000000000",
+    "treasuryAfterWei": "0",
+    "treasuryDeltaWei": "-100000000000000",
+    "recipientBeforeWei": "0",
+    "recipientAfterWei": "100000000000000",
+    "recipientDeltaWei": "100000000000000",
+    "recipientPaidExecutionFee": false,
+    "measurement": "Whole-block balances include gas, other transfers, and any payments made by the recipient."
+  },
+  "timeline": [
+    {
+      "action": "SubmitTransaction",
+      "actor": "0xf022a488D7730A66D9Aa986077162425CA910200",
+      "approvals": 0,
+      "blockNumber": 12360051,
+      "blockHash": "0xd5aeb5aba0c5d48b59b3cc90955270789421fea0457fb7d03bfe77c764559c48",
+      "logIndex": 88,
+      "transactionHash": "0x802d8575e679e23434c79602b9aad1c36160b6f1731b773fc0b418f52837b20a"
+    },
+    {
+      "action": "ConfirmTransaction",
+      "actor": "0xf022a488D7730A66D9Aa986077162425CA910200",
+      "approvals": 1,
+      "blockNumber": 12360055,
+      "blockHash": "0x29819aa8406648d3b925223f511c6b1799d19c2a222d384eba14557b53d4cd7f",
+      "logIndex": 599,
+      "transactionHash": "0x40b0f66a22c05e51f6cf40b5acf0ecb76296626d169203bf961447693464c9b0"
+    },
+    {
+      "action": "ConfirmTransaction",
+      "actor": "0x36D75c031f2E84683e4D19A2212f946A3A7Bd792",
+      "approvals": 2,
+      "blockNumber": 12360076,
+      "blockHash": "0x70586aa916891eb47658acd5977895422dcfd18fbe57bf6d58da3d4770994ba5",
+      "logIndex": 18,
+      "transactionHash": "0x4e9ad654532f6b8664802e4103576a33cc1eb5809213480eda6a24ce3643c6fd"
+    },
+    {
+      "action": "ExecuteTransaction",
+      "actor": "0xf022a488D7730A66D9Aa986077162425CA910200",
+      "approvals": 2,
+      "blockNumber": 12360083,
+      "blockHash": "0x681e789982719ff9505634c9009682406ebfa1b949ec265c6974ed4cf07f7e08",
+      "logIndex": 50,
+      "transactionHash": "0x41ac2f67c5fc42a6a7a9366c9c96403b47831d9662383a2f7c6e9d56d1dfda02"
+    }
+  ],
+  "receipts": [
+    {
+      "step": 1,
+      "hash": "0x06a5b3fa3907a16bd055c70125ce55472a3989b2fd59a8ae009419541dadad5e",
+      "block": 12360042,
+      "status": 1,
+      "networkFeeWei": "36082529058440"
+    },
+    {
+      "step": 2,
+      "hash": "0xaaf01ba960dffa5b84b33da32b2896a9a00807003253078d62b2145c5e3b8fbf",
+      "block": 12360043,
+      "status": 1,
+      "networkFeeWei": "34150530530547"
+    },
+    {
+      "step": 3,
+      "hash": "0x802d8575e679e23434c79602b9aad1c36160b6f1731b773fc0b418f52837b20a",
+      "block": 12360051,
+      "status": 1,
+      "networkFeeWei": "1133857653917952"
+    },
+    {
+      "step": 4,
+      "hash": "0x40b0f66a22c05e51f6cf40b5acf0ecb76296626d169203bf961447693464c9b0",
+      "block": 12360055,
+      "status": 1,
+      "networkFeeWei": "638962091771362"
+    },
+    {
+      "step": 5,
+      "hash": "0x4e9ad654532f6b8664802e4103576a33cc1eb5809213480eda6a24ce3643c6fd",
+      "block": 12360076,
+      "status": 1,
+      "networkFeeWei": "328102004593428"
+    },
+    {
+      "step": 6,
+      "hash": "0x41ac2f67c5fc42a6a7a9366c9c96403b47831d9662383a2f7c6e9d56d1dfda02",
+      "block": 12360083,
+      "status": 1,
+      "networkFeeWei": "508325418600834"
+    }
+  ],
+  "setup": {
+    "account": "0x36D75c031f2E84683e4D19A2212f946A3A7Bd792",
+    "topUpDeltaWei": "1000000000000000",
+    "measurement": "Whole block, Sepolia test ETH"
+  }
+}
